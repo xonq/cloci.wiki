@@ -1,3 +1,5 @@
+![*CLOCI*](https://raw.githubusercontent.com/xonq/cloci/master/etc/logo.png)
+
 # NOTE
 Extensive alpha testing has been conducted, though this software is in a beta state. Errors are expected, often rerunning without changing parameters is sufficient to resume appropriately. 
 Kindly raise git issues for errors - if you can find the bug, even better!
