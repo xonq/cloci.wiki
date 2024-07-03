@@ -235,8 +235,10 @@ microsynteny distances to extract
 #### Alternative directories
 
 `-o --output_dir`: By default, *CLOCI* will output to `cloci_<YYYYmmdd>`
+
 `-hg --hg_dir`: Directory of proteome fastas that correspond to each HG, named
 <HG>.faa
+
 `-hgx --hgx_dir`: Directory of HGx alignment databases and results, with the
 databases labeled `<HG>.dmnd`/`<HG>.mmseqs` and results labeled `<HG>.out`
 
