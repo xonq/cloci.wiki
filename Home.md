@@ -34,13 +34,18 @@ conda create -n cloci cloci
 
 # ON THE ALGORITHM
 ## Pipeline
-![*CLOCI*](https://gitlab.com/xonq/cloci/-/raw/master/etc/pipeline.png)
+![*CLOCI*](https://github.com/xonq/cloci/blob/master/etc/pipeline.png)
 
 ## Recovery of 68 reference clusters
-![Recovery of 68 reference clusters](https://gitlab.com/xonq/cloci/-/raw/master/etc/recovery.png)
+![Recovery of 68 reference clusters](https://github.com/xonq/cloci/blob/master/etc/recovery.png)
 
 ## Boundary assessment of 33 reference clusters
 ![Boundary assessment of 33 reference
-clusters](https://gitlab.com/xonq/cloci/-/raw/master/etc/boundaries.png)
+clusters](https://github.com/xonq/cloci/blob/master/etc/boundaries.png)
+
+## Reference cluster characterization
+![TMD: total microsynteny distance, PDS: phylogenetic distribution sparsity,
+GCL: Gene commitment to the locus, CSB: conservative subsitution
+bias](https://github.com/xonq/cloci/blob/master/etc/proxies.png)
 
 
