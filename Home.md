@@ -23,18 +23,11 @@ orthogroups to the locus-level. Our approach generalizes gene cluster detection 
 <br />
 
 # INSTALL
-Please create a conda environment and manually install some dependencies
+Please create a conda environment and install CLOCI from the bioconda
+package repository
 ```bash
-conda create -n cloci mycotools graph-tool python pip
+conda create -n cloci cloci
 ```
-
-Then install cloci into the environment
-```bash
-conda activate cloci
-python3 -m pip install cloci
-```
-
-A conda package will be available in the future.
 
 <br />
 
