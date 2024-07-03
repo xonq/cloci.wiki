@@ -28,6 +28,19 @@ using `-r` and selecting genome(s) to derive the outgroup branch from.
 
 <br /><br />
 
+## Examples
+Extract a MycotoolsDB of Agaricomycotina
+```bash
+mtdb e -l Agaricomycotina > agaricomycotina.mtdb
+```
+
+Run *CLOCI* rooting upon the MRCA of two inputted genomes
+```bash
+cloci -d agaricomycotina.mtdb --root "<OME1>,<OME2>"
+```
+
+<br /><br />
+
 ## Hyperparameters
 ### Default values
 *CLOCI* default parameters have been tuned for our initial dataset on ~2,250
@@ -45,8 +58,10 @@ There are numerous hyperparameters that will drastically affect output quality.
 I suspect our pilot study reached a local maximum in terms of output quality, 
 though a global maximum perhaps lies with further hyperparameter tuning. 
 
+<br />
+
 ### Options
-#### Input options:
+#### Input options
 `-i --input`: Tab-delimitted reference file with columns "genus, species,
 strain, assembly path, gff path". This step will curate inputted genomes into a
 MycotoolsDB in the *CLOCI* output directory.
@@ -61,7 +76,7 @@ MycotoolsDB must be linked, please review the
 
 <br />
 
-#### Microsynteny tree options:
+#### Microsynteny tree options
 `-f --focal_genes`: File of genes to identify homology groups of for
 neighborhood extraction used in microsynteny tree reconstruction
 
@@ -82,7 +97,7 @@ rerooted. By default, the tree will be rooted at the midpoint.
 
 <br />
 
-#### Detection options:
+#### Detection options
 `-of --orthofinder`: Use OrthoFinder orthogroups as homology groups [TESTING]
 
 `-g --homology_groups`: Precomputed homology group results file (gene
@@ -104,7 +119,7 @@ in microsynteny distance calculations.
 
 <br />
 
-#### Null options:
+#### Null options
 `-nr --null_rank`: Taxonomic rank used for generating null models for
 microsynteny decay. By default, *CLOCI* uses the species as microsynteny decay
 rate can change drastically within some genera.
@@ -118,7 +133,7 @@ separated by spaces - `<OME1> <OME2> <OME3>`.
 
 <br />
 
-#### Homologous locus group aggregation parameters:
+#### Homologous locus group aggregation parameters
 `-a --aligner`: Alignment algorithm. *CLOCI* defaults to `diamond`, whereas other
 algorithms listed are under [TESTING]
 
@@ -158,7 +173,7 @@ obtained.
 
 <br />
 
-#### GCF filtering options:
+#### GCF filtering options
 The following filtering parameters are based on proxies for selection on
 coordinated gene evolution and involve math and explanations elaborated on in
 the methods and supplementary section of the original *CLOCI* manuscript.
@@ -197,7 +212,7 @@ microsynteny distances to extract
 
 <br />
 
-#### Runtime options:
+#### Runtime options
 
 `--n50`: Minimum assembly N50 to include genome in dataset
 `--stop`: Export HG-HG alignment commands to parallelize and stop running
@@ -210,7 +225,7 @@ microsynteny distances to extract
 
 <br />
 
-#### Alternative directories:
+#### Alternative directories
 
 `-o --output_dir`: By default, *CLOCI* will output to `cloci_<YYYYmmdd>`
 `-hg --hg_dir`: Directory of proteome fastas that correspond to each HG, named
@@ -218,15 +233,3 @@ microsynteny distances to extract
 `-hgx --hgx_dir`: Directory of HGx alignment databases and results, with the
 databases labeled `<HG>.dmnd`/`<HG>.mmseqs` and results labeled `<HG>.out`
 
-<br /><br />
-
-## Examples
-Extract a MycotoolsDB of Agaricomycotina
-```bash
-mtdb e -l Agaricomycotina > agaricomycotina.mtdb
-```
-
-Run *CLOCI* rooting upon the MRCA of two inputted genomes
-```bash
-cloci -d agaricomycotina.mtdb --root "<OME1>,<OME2>"
-```
