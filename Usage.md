@@ -50,13 +50,26 @@ are ideally determined referencing known clusters from your particular dataset.
 By default, thresholds for all proxies of coordinated gene evolution are set to
 0, indicating that 
 These thresholds will vary for the type of clusters of interest and the
-lineage. I recommend compiling a dataset of known cluster reference genes,
+lineage, though some common reference cluster values are shown belown. I recommend compiling a dataset of known cluster reference genes,
 running *CLOCI*, identifying those genes in the output, determining the
 values for the reference cluster proxies, and then implementing the thresholds.
 
 There are numerous hyperparameters that will drastically affect output quality. 
 I suspect our pilot study reached a local maximum in terms of output quality, 
 though a global maximum perhaps lies with further hyperparameter tuning. 
+
+
+### Reference gene cluster family characterization
+: TMD: Total microsynteny distance
+: GCL: Gene commitment to the locus
+: MMI: Mean minimum identity
+: MMP: Mean minimum positive
+: CSB: Conservative subsitution bias
+: PDS: Phylogenetic distribution sparsity
+![TMD: total microsynteny distance, PDS: phylogenetic distribution sparsity,
+GCL: Gene commitment to the locus, CSB: conservative subsitution
+bias](https://github.com/xonq/cloci/blob/master/etc/proxies.png)
+
 
 <br />
 
