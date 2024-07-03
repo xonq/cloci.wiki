@@ -1,4 +1,5 @@
 ## Input dataset
+### Inputting genomes
 *CLOCI* inputs a tab-delimitted file of genome metadata with the following columns: 
 
 ```
@@ -11,22 +12,28 @@ recommend implementing *CLOCI* at least at the subphylum-level. This varies
 depending on the lineage's rate of microsynteny decay and the phylogenetic distance 
 with which horizontal transfer occurs. 
 
-*CLOCI* fundamentally relies on reconstructing an microsynteny phylogeny that
+<br />
+
+### Generating a robust microsynteny tree
+*CLOCI* identifies syntenic reference while referencing an microsynteny phylogeny that
 accurately depicts divergence in gene order between genomes. While *CLOCI*
-attempts to automatically detect near single-copy gene families for
+attempts to automatically detect near single-copy gene family neighborhoods for
 reconstructing this tree, it is recommended to explicitly input these
 near single-copy genes using the `-f` argument referencing a file of reference genes,
-separated by lines. Ideally, these same genes would be used to reconstruct a
-phylogenomic tree and the microsynteny topology will be constrained to this
-reference phylogenomic tree via the `-c` argument in conjunction with `-r`
-for selecting genomes to derive the outgroup branch from.
+separated by lines. Additionally, microsynteny topology largely recapitulates
+observed phylogenomic relationships, though it is ideal to constrain the
+topology of the microsynteny tree to a robust, rooted, reference phylogenomic
+tree via the `-c` argument. The inputted tree can aditionally be rooted by
+using `-r` and selecting genome(s) to derive the outgroup branch from.
 
 ## Hyperparameters
+### Default values
 *CLOCI* default parameters have been tuned for our initial dataset on ~2,250
 fungi across the kingdom. These should suffice for circumscribing homologous
 loci in most analyses, though the gene cluster family filtering parameters
 are ideally determined referencing known clusters from your particular dataset. 
-By default, thresholds for all proxies of coordinated gene evolution are set to 0. 
+By default, thresholds for all proxies of coordinated gene evolution are set to
+0, indicating that 
 These thresholds will vary for the type of clusters of interest and the
 lineage. I recommend compiling a dataset of known cluster reference genes,
 running *CLOCI*, identifying those genes in the output, determining the
@@ -35,6 +42,117 @@ values for the reference cluster proxies, and then implementing the thresholds.
 There are numerous hyperparameters that will drastically affect output quality. 
 I suspect our pilot study reached a local maximum in terms of output quality, 
 though a global maximum perhaps lies with further hyperparameter tuning. 
+
+### Options
+#### Input options:
+`-i --input`: Tab-delimitted reference file with columns "genus, species,
+strain, assembly path, gff path". This step will curate inputted genomes into a
+MycotoolsDB in the *CLOCI* output directory.
+
+`-d --database`: Preexisting MycotoolsDB of genomes of interest. The
+MycotoolsDB must be linked, please review the
+[wiki](https://github.com/xonq/mycotools/wiki/Home.md) for Mycotools usage.
+
+`--pfam`: Annotate outputted homologous locus groups (HLGs) use "Pfam-A.hmm"
+
+`--interpro`: Annotate outputted HLGs using "interproscan.sh" [NOT IMPLEMENTED]
+
+<br />
+
+#### Microsynteny tree options:
+`-f --focal_genes`: File of genes to identify homology groups of for
+neighborhood extraction used in microsynteny tree reconstruction
+
+`-c --constraint`: Phylogenomic constraint for microsynteny topology
+
+`-r --root`: Genome(s) to root upon, if multiple genomes are inputted then it
+will use the most recent common ancestor branch of the inputted genomes. If
+this MRCA branch overlaps with the current root then the tree will NOT be
+rerooted. By default, the tree will be rooted at the midpoint.
+
+`-t --tree`: Precomputed microsynteny tree, which can be generated via
+[db2microsyntree](https://github.com/xonq/mycotools/wiki/Usage#microsynteny-tree-building)
+
+<br />
+
+#### Detection options:
+`-of --orthofinder`: Use OrthoFinder orthogroups as homology groups [TESTING]
+
+`-g --homology_groups`: Precomputed homology group results file (gene
+homology_group)
+
+`-l --linclust`: Use `mmseqs linclust` as a fast homology group circumscription
+algorithm. By default, *CLOCI* uses `mmseqs cluster`
+
+`-w --window`: Gene +/- sliding window for locus sizes at each step. By
+default, *CLOCI* uses `-w 2`, which entails a 5 gene sliding window.
+
+`-mmd --maximum_dist`: Use maximum microsynteny distance (MMD) instead of total
+microsynteny distance (TMD). An argument for MMD is that it mitigates sampling
+bias and weights loci that have been conserved across larger distances. *CLOCI*
+defaults to TMD.
+
+`-us --unique_sp`: Only consider one genome for species with multiple genomes
+in microsynteny distance calculations.
+
+<br />
+
+#### Null options:
+`-nr --null_rank`: Taxonomic rank used for generating null models for
+microsynteny decay. By default, *CLOCI* uses the species as microsynteny decay
+rate can change drastically within some genera.
+
+`-np --null_partitions`: Manually curated set of lineages for partitioning null
+distributions from. The file contains a line depicting the lineage with a
+comment - `#<LINEAGE>` - followed by a line containing the genome names
+separated by spaces - `<OME1> <OME2> <OME3>`.
+
+`-ns --null_sample`: Samples to obtain for null distributions; DEFAULT: 10,000
+
+<br />
+
+#### Homologous locus group aggregation parameters:
+`-a --aligner`: Alignment algorithm. *CLOCI* defaults to `diamond`, whereas other
+algorithms listed are under [TESTING]
+
+`-sa --sensitive_align`: Use a more sensitive alignment option for the associated
+algorithm
+
+`-s --similarity`: Similarity coefficient for second interation of HLG
+circumscription - [J]accard, [O]verlap, 
+[S]orensen; DEFAULT: Sorensen. The Sorensen and Jaccard indices weight against
+missing HGs in locus-locus comparisons, with the Sorensen-Dice index weighting
+less strongly. These coefficients will dramatically alter output results.
+
+`-mg --minimum_gene_id`: Minimum percent identity [30 < Value < 100] for
+gene-gene comparisons; DEFAULT: 45
+
+`-ml --minimum_loc_id`: Minimum locus-wide percent identity [0 < Value < 100] to depict on locus-locus
+similarity graph; DEFAULT: 30
+
+`-ts --min_topology_sim`: Percent [0 < Value < 100] Jaccard phylogenetic
+topology similarity minimum for merging singletons AND merging loci prior to
+the second iteration of HLG circumscription; DEFAULT: 25. This option will
+affect what singleton genes and adjacent loci may be combined based on the
+similarity of the phylogenetic distribution of the adjacent locus fragments.
+
+`-I1 --inflation_rnd1`: Markov clustering (MCL) round 1 inflation value, which
+affects the granularity of locus domains and merged loci; DEFAULT 1.1
+
+`-I2 --inflation_rnd2`: MCL round 2 inflation value, which affects the
+granularity of HLGs/GCFs; DEFAULT 1.3
+
+`-T --tune`: Tune inflation values to a subset of reference clusters
+represented in a tab-delimited file: "<CLUSTER>
+<CONSERVED_HGS/GENES_IN_CLUSTER> <GENOMES_IN> <GENOMES_NOT_IN>" - this option
+will tune the granularity of HLGs to match the reference clusters depicted in
+the inputted file by iteratively running MCL until the desired granularity is
+obtained.
+
+<br />
+
+#### GCF filtering options
+
 
 ## Example
 Extract a MycotoolsDB of Agaricomycotina
