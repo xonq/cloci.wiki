@@ -50,7 +50,7 @@ are ideally determined referencing known clusters from your particular dataset.
 By default, thresholds for all proxies of coordinated gene evolution are set to
 0, indicating that 
 These thresholds will vary for the type of clusters of interest and the
-lineage, though some common reference cluster values are shown belown. I recommend compiling a dataset of known cluster reference genes,
+lineage, though some common reference cluster values are shown below. I recommend compiling a dataset of known cluster reference genes,
 running *CLOCI*, identifying those genes in the output, determining the
 values for the reference cluster proxies, and then implementing the thresholds.
 
