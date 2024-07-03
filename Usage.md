@@ -26,6 +26,8 @@ topology of the microsynteny tree to a robust, rooted, reference phylogenomic
 tree via the `-c` argument. The inputted tree can aditionally be rooted by
 using `-r` and selecting genome(s) to derive the outgroup branch from.
 
+<br /><br />
+
 ## Hyperparameters
 ### Default values
 *CLOCI* default parameters have been tuned for our initial dataset on ~2,250
@@ -63,7 +65,12 @@ MycotoolsDB must be linked, please review the
 `-f --focal_genes`: File of genes to identify homology groups of for
 neighborhood extraction used in microsynteny tree reconstruction
 
-`-c --constraint`: Phylogenomic constraint for microsynteny topology
+`-c --constraint`: Phylogenomic constraint for microsynteny topology. This
+option is highly recommended if a
+precomputed microsynteny tree is not inputted. Mycotools automates a large
+portion of the leg-work for a [multi-locus phylogenomic
+tree](https://github.com/xonq/mycotools/wiki/Usage#phylogenetic-tree-building)
+derived from single-copy orthologs determined from the dataset.
 
 `-r --root`: Genome(s) to root upon, if multiple genomes are inputted then it
 will use the most recent common ancestor branch of the inputted genomes. If
@@ -151,10 +158,69 @@ obtained.
 
 <br />
 
-#### GCF filtering options
+#### GCF filtering options:
+The following filtering parameters are based on proxies for selection on
+coordinated gene evolution and involve math and explanations elaborated on in
+the methods and supplementary section of the original *CLOCI* manuscript.
+Please refer to this manuscript for elaboration.
 
+`-hp --hgp_percentile`: Percentile of homology group pair (HGp) distances to
+extract relative to the null distribution; DEFAULT 20. This percentile is set
+to increase downstream computational throughput while obtaining as
+comprehensive of a set of HGps as possible. HGps are used as seed loci for
+determining higher-order combinations.
 
-## Example
+`-xp --hgx_percentile`: Percentile of homology group combination (HGx)
+distances to extract relative to the null distribution of the lineage and HGx
+size; DEFAULT 61. This percentile affects the loci that are extracted and
+inputted into locus aggregation - if the threshold becomes too low then loci
+may be erroneously aggregated; if the threshold becomes too high then loci may
+be incomplete because only the most supported portions of loci are included,
+whereas genes on the flanks may be excluded.
+
+`-ip --id_percent`: Mean minimum percent identity (MMI) to report a gene
+cluster family (GCF)
+
+`-pp --pos_percent`: Mean minimum percent positive (MMP) to report a GCF
+
+`-ct --csb_threshold`: Threshold [0 < Value < 1] of conservative substitution
+bias for to report a GCF
+
+`-pt --pds_threshold`: Threshold [0 < Value < 1] of GCF phylogenetic
+distribution sparsity to report a GCF
+
+`-gt --gcl_treshold`: Threshold [0 < Value < 1] of gene committment to the
+locus
+
+`-tt --md_threshold`: Threshold [0 < Value < 1] of log-normalized GCF
+microsynteny distances to extract
+
+<br />
+
+#### Runtime options:
+
+`--n50`: Minimum assembly N50 to include genome in dataset
+`--stop`: Export HG-HG alignment commands to parallelize and stop running
+`--skip`: Ignore missing HG-HG alignments and assume they are failures
+`--fallback`: Fallback to `diamond` when alignments fail
+`-n --new`: Rerun with new parameters and overwrite incompatible data
+`--force`: Force a rerun without bypassing to GCF filtration
+`--compress`: Compress run [TESTING]
+`--cpus`
+
+<br />
+
+#### Alternative directories:
+
+`-o --output_dir`: By default, *CLOCI* will output to `cloci_<YYYYmmdd>`
+`-hg --hg_dir`: Directory of proteome fastas that correspond to each HG, named
+<HG>.faa
+`-hgx --hgx_dir`: Directory of HGx alignment databases and results, with the
+databases labeled `<HG>.dmnd`/`<HG>.mmseqs` and results labeled `<HG>.out`
+
+<br /><br />
+
+## Examples
 Extract a MycotoolsDB of Agaricomycotina
 ```bash
 mtdb e -l Agaricomycotina > agaricomycotina.mtdb
