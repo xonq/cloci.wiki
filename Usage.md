@@ -60,6 +60,7 @@ though a global maximum perhaps lies with further hyperparameter tuning.
 
 
 ### Reference gene cluster family characterization
+check
 
 :   TMD: Total microsynteny distance
 :   GCL: Gene commitment to the locus
@@ -67,6 +68,7 @@ though a global maximum perhaps lies with further hyperparameter tuning.
 :   MMP: Mean minimum positive
 :   CSB: Conservative subsitution bias
 :   PDS: Phylogenetic distribution sparsity
+
 ![TMD: total microsynteny distance, PDS: phylogenetic distribution sparsity,
 GCL: Gene commitment to the locus, CSB: conservative subsitution
 bias](https://github.com/xonq/cloci/blob/master/etc/proxies.png)
