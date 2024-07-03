@@ -171,14 +171,6 @@ will tune the granularity of HLGs to match the reference clusters depicted in
 the inputted file by iteratively running MCL until the desired granularity is
 obtained.
 
-<br />
-
-#### GCF filtering options
-The following filtering parameters are based on proxies for selection on
-coordinated gene evolution and involve math and explanations elaborated on in
-the methods and supplementary section of the original *CLOCI* manuscript.
-Please refer to this manuscript for elaboration.
-
 `-hp --hgp_percentile`: Percentile of homology group pair (HGp) distances to
 extract relative to the null distribution; DEFAULT 20. This percentile is set
 to increase downstream computational throughput while obtaining as
@@ -192,6 +184,14 @@ inputted into locus aggregation - if the threshold becomes too low then loci
 may be erroneously aggregated; if the threshold becomes too high then loci may
 be incomplete because only the most supported portions of loci are included,
 whereas genes on the flanks may be excluded.
+
+<br />
+
+#### GCF filtering options
+The following filtering parameters are based on proxies for selection on
+coordinated gene evolution and involve math and explanations elaborated on in
+the methods and supplementary section of the original *CLOCI* manuscript.
+Please refer to this manuscript for elaboration.
 
 `-ip --id_percent`: Mean minimum percent identity (MMI) to report a gene
 cluster family (GCF)
@@ -215,12 +215,19 @@ microsynteny distances to extract
 #### Runtime options
 
 `--n50`: Minimum assembly N50 to include genome in dataset
+
 `--stop`: Export HG-HG alignment commands to parallelize and stop running
+
 `--skip`: Ignore missing HG-HG alignments and assume they are failures
+
 `--fallback`: Fallback to `diamond` when alignments fail
+
 `-n --new`: Rerun with new parameters and overwrite incompatible data
+
 `--force`: Force a rerun without bypassing to GCF filtration
+
 `--compress`: Compress run [TESTING]
+
 `--cpus`
 
 <br />
