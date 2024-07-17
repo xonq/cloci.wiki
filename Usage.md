@@ -19,7 +19,9 @@ abundance across the dataset
 
 4) Run *CLOCI*
 
-5) Add filtering parameters to *CLOCI* output
+5) Add [filtering
+parameters](https://github.com/xonq/cloci/wiki/Usage#hyperparameters) to *CLOCI* output to extract gene cluster families
+(GCFs) from homologous locus groups (HLGs)
 
 <br /><br />
 
