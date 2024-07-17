@@ -19,8 +19,8 @@ To generate a MycotoolsDB of a subphylum:
 mtdb u -i <INIT_DIRECTORY>/ -l <LINEAGE> -rk subphylum --ncbi_only
 ```
 
-Adding your own genomes to the resulting MycotoolsDB is elaborated on in the [usage
-wiki](https://github/com/xonq/mycotools/wiki/Usage#adding-local-genomes).
+Adding your own genomes to the resulting MycotoolsDB is elaborated on in the
+[Mycotools usage wiki](https://github.com/xonq/mycotools/wiki/Usage#adding-local-genomes).
 
 <br />
 
