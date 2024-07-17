@@ -33,13 +33,14 @@ find the modified GFFs after initially running *CLOCI*:
 
 ## Input dataset
 ### Inputting genomes
-*CLOCI* inputs a tab-delimitted file of genome metadata with the following columns: 
+*CLOCI* inputs a tab-delimitted file of genome metadata with the following
+columns via `-i`: 
 
 ```
 #genus	species	strain	assembly_path	gffpath
 ```
 
-or a preassembled [MycotoolsDB](https://github.com/xonq/mycotools). We
+or a preassembled [MycotoolsDB](https://github.com/xonq/mycotools) via `-d`. We
 recommend generating a preassembled MycotoolsDB as input as the genome metadata
 input is still undergoing alpha testing. It is important
 to adequately sample a cluster's distribution to detect it. I thus generally 
@@ -79,7 +80,7 @@ using `-r` and selecting genome(s) to derive the outgroup branch from.
 ## Examples
 ### 1 Run *CLOCI* on your full preassembled MycotoolsDB
 ```bash
-cloci --cpus 10
+cloci --cpus 10 -d $(mtdb)
 ```
 
 ### 2 Run *CLOCI* on a subset of a comprehensive MycotoolsDB
