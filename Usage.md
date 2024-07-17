@@ -1,4 +1,14 @@
 ## Recommended workflow overview
+*CLOCI* fundamentally requires an input dataset of multiple genomes, and will
+predict homologous loci - and gene cluster families by extension - across the
+dataset. Single genome input options will be available in the future, though it
+is currently important
+to adequately sample a cluster's distribution to detect it. I thus generally 
+recommend implementing *CLOCI* at least at the subphylum-level. This varies
+depending on the lineage's rate of microsynteny decay and the phylogenetic distance 
+with which horizontal transfer occurs.
+
+
 *CLOCI* can run without a reference phylogenomic tree and reference single-copy
 genes, although microsynteny tree reconstruction may fail to identify near
 single-copy genes on its own, or the topology of the microsynteny tree may be
@@ -27,11 +37,7 @@ parameters](https://github.com/xonq/cloci/wiki/Usage#hyperparameters) to *CLOCI*
 
 ## Input dataset
 I recommend generating a [preassembled
-MycotoolsDB](https://github.com/xonq/mycotools/wiki/Usage#initialization) as input because `-i` input is still undergoing alpha testing. It is important
-to adequately sample a cluster's distribution to detect it. I thus generally 
-recommend implementing *CLOCI* at least at the subphylum-level. This varies
-depending on the lineage's rate of microsynteny decay and the phylogenetic distance 
-with which horizontal transfer occurs.
+MycotoolsDB](https://github.com/xonq/mycotools/wiki/Usage#initialization) as input because `-i` input is still undergoing alpha testing. 
 
 ### Inputting genomes with a MycotoolsDB (-d)
 To generate a MycotoolsDB of publicly available genomes from a subphylum:
