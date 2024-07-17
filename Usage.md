@@ -7,7 +7,7 @@
 ```
 
 or a preassembled [MycotoolsDB](https://github.com/xonq/mycotools). We
-recommend using the preassembled MycotoolsDB as input as the genome metadata
+recommend generating a preassembled MycotoolsDB as input as the genome metadata
 input is still undergoing alpha testing. It is important
 to adequately sample a cluster's distribution to detect it. I thus generally 
 recommend implementing *CLOCI* at least at the subphylum-level. This varies
