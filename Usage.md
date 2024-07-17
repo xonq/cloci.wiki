@@ -14,13 +14,16 @@ recommend implementing *CLOCI* at least at the subphylum-level. This varies
 depending on the lineage's rate of microsynteny decay and the phylogenetic distance 
 with which horizontal transfer occurs.
 
-To generate a MycotoolsDB of a subphylum:
+To generate a MycotoolsDB of publicly available genomes from a subphylum:
 ```
 mtdb u -i <INIT_DIRECTORY>/ -l <LINEAGE> -rk subphylum --ncbi_only
 ```
 
 Adding your own genomes to the resulting MycotoolsDB is elaborated on in the
-[Mycotools usage wiki](https://github.com/xonq/mycotools/wiki/Usage#adding-local-genomes).
+[Mycotools usage
+wiki](https://github.com/xonq/mycotools/wiki/Usage#adding-local-genomes). You
+can also initialize a MycotoolsDB solely from [local genome
+data](https://github.com/xonq/mycotools/wiki/Usage#local-initialization).
 
 <br />
 
