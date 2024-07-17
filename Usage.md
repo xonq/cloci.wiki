@@ -88,8 +88,7 @@ generated after initially running *CLOCI*: `cloci_<YYYYmmdd>/mycotoolsdb/mtdb/*.
 <br /><br />
 
 ## Examples
-### 1 Run *CLOCI* on a full preassembled MycotoolsDB with a reference
-phylogenomic tree
+### 1 Run *CLOCI* on a full preassembled MycotoolsDB with a reference phylogenomic tree
 
 ```
 cloci -d $(mtdb) --cpus <CPUS> --root "<GENOME_1>,<GENOME_2>" \
