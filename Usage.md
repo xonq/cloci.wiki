@@ -83,7 +83,13 @@ bias](https://github.com/xonq/cloci/blob/master/etc/proxies.png)
 #### Input options
 `-i --input`: Tab-delimitted reference file with columns "genus, species,
 strain, assembly path, gff path". This step will curate inputted genomes into a
-MycotoolsDB in the *CLOCI* output directory.
+MycotoolsDB in the *CLOCI* output directory. This input implementation will
+change the accessions and codenames of the inputted genomes, which makes it
+incompatible with downstream arguments `--focal_genes`,
+`--constraint`, and `--root`. To circumnavigate these incompatibilities, users
+can generate a MycotoolsDB [de
+novo](https://github.com/xonq/mycotools/wiki/Home.md) or by first using `-i`,
+then using the curated genomes in the MycotoolsDB for reference.
 
 `-d --database`: Preexisting MycotoolsDB of genomes of interest. The
 MycotoolsDB must be linked, please review the
@@ -97,11 +103,14 @@ MycotoolsDB must be linked, please review the
 
 #### Microsynteny tree options
 `-f --focal_genes`: File of genes to identify homology groups of for
-neighborhood extraction used in microsynteny tree reconstruction
+neighborhood extraction used in microsynteny tree reconstruction. [DOES NOT
+WORK FOR -i inputs]
 
 `-c --constraint`: Phylogenomic constraint for microsynteny topology. This
 option is highly recommended if a
-precomputed microsynteny tree is not inputted. Mycotools automates a large
+precomputed microsynteny tree is not inputted. The tips of this constraint tree
+must be the same as the tips of the microsynteny tree. [DOES NOT WORK FOR -i
+inputs]. Mycotools automates a large
 portion of the leg-work for a [multi-locus phylogenomic
 tree](https://github.com/xonq/mycotools/wiki/Usage#phylogenetic-tree-building)
 derived from single-copy orthologs determined from the dataset.
@@ -109,7 +118,8 @@ derived from single-copy orthologs determined from the dataset.
 `-r --root`: Genome(s) to root upon, if multiple genomes are inputted then it
 will use the most recent common ancestor branch of the inputted genomes. If
 this MRCA branch overlaps with the current root then the tree will NOT be
-rerooted. By default, the tree will be rooted at the midpoint.
+rerooted. By default, the tree will be rooted at the midpoint. [DOES NOT WORK
+FOR -i inputs]
 
 `-t --tree`: Precomputed microsynteny tree, which can be generated via
 [db2microsyntree](https://github.com/xonq/mycotools/wiki/Usage#microsynteny-tree-building)
