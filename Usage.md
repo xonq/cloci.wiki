@@ -11,11 +11,11 @@ your genomes of interest
 
 2) Generate a [phylogenomic
 tree](https://github.com/xonq/mycotools/wiki/Usage#phylogenomic-analysis) to
-constraint the topology of a microsynteny tree
+constrain the topology of a microsynteny tree
 
 3) Prepare a file of gene accessions used for microsynteny construction, which
 consist of gene families that exist in single-copy or near single-copy
-abundance across the dataset. 
+abundance across the dataset
 
 4) Run *CLOCI*
 
