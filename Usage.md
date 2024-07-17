@@ -27,7 +27,20 @@ input and must be translated to the new accessions used by *CLOCI*. You can
 find the modified GFFs after initially running *CLOCI*:
 `cloci_<YYYYmmdd>/mycotoolsdb/data/gff3/*gff3`
 
-4) Run CLOCI
+4) Run *CLOCI*:
+
+```
+cloci -d $(mtdb) --cpus <CPUS> --root "<GENOME_1>,<GENOME_2>" \
+-c <PHYLOGENOMIC_TREE> -f <FILE_OF_SINGLE_COPY_ACCESSIONS>
+```
+
+5) Add filtering parameters to *CLOCI* output:
+```
+cloci -o <PREVIOUS_CLOCI_OUTPUT_DIR> -pt <PDS_THRESHOLD> -ct <CSB_THRESHOLD> \
+-gt <GCL_THRESHOLD> -tt <TMD_THRESHOLD> --cpus <CPUS> --root \
+"<GENOME_1>,<GENOME_2>" -c <PHYLOGENOMIC_TREE> \
+-f <FILE_OF_SINGLE_COPY_ACCESSIONS>
+```
 
 <br /><br />
 
