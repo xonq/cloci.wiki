@@ -44,7 +44,14 @@ using `-r` and selecting genome(s) to derive the outgroup branch from.
 <br /><br />
 
 ## Examples
-Extract a MycotoolsDB of Agaricomycotina
+### 1 
+Run *CLOCI* on your full preassembled MycotoolsDB
+```bash
+cloci --cpus 10
+```
+
+### 2 
+Extract a database of Agaricomycotina genomes from comprehensive MycotoolsDB
 ```bash
 mtdb e -l Agaricomycotina > agaricomycotina.mtdb
 ```
