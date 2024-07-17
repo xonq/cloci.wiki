@@ -1,3 +1,20 @@
+## Recommended workflow overview
+1) Generate a [MycotoolsDB](https://github.com/xonq/mycotools/wiki/Home) with
+your genomes of interest
+
+2) Generate a [phylogenomic
+tree](https://github.com/xonq/mycotools/wiki/Usage#phylogenomic-analysis) in preparation for a robust microsynteny tree
+that *CLOCI* depends on
+
+3) Prepare a file of gene accessions used for microsynteny construction. These
+are ideally single-copy genes inferred by OrthoFinder, or near single-copy
+genes [determined by
+`db2hgs`](https://github.com/xonq/mycotools/wiki/Usage#phylogenomic-tree-from-near-single-copy-genes)
+
+4) Run CLOCI
+
+<br /><br />
+
 ## Input dataset
 ### Inputting genomes
 *CLOCI* inputs a tab-delimitted file of genome metadata with the following columns: 
