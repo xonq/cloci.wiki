@@ -33,7 +33,9 @@ accurately depicts divergence in gene order between genomes. While *CLOCI*
 attempts to automatically detect near single-copy gene family neighborhoods for
 reconstructing this tree, it is recommended to explicitly input these
 near single-copy genes using the `-f` argument referencing a file of reference genes,
-separated by lines. Additionally, microsynteny topology largely recapitulates
+separated by lines. 
+
+Additionally, microsynteny topology largely recapitulates
 observed phylogenomic relationships, though it is ideal to constrain the
 topology of the microsynteny tree to a robust, rooted, reference phylogenomic
 tree via the `-c` argument. The inputted tree can aditionally be rooted by
