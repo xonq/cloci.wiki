@@ -5,61 +5,33 @@ single-copy genes on its own, or the topology of the microsynteny tree may be
 discordant with the true evolution of your inputted genomes. We thus recommend
 the following workflow:
 
-1) Ideally, generate a [MycotoolsDB](https://github.com/xonq/mycotools/wiki/Home) with
-your genomes of interest prior to phylogenomic tree reconstruction. This will allow you to bypass the alpha
-testing associated with the `-i` input and instead use a `-d` input
+1) Generate a
+[MycotoolsDB](https://github.com/xonq/cloci/wiki/Usage#input-dataset) with
+your genomes of interest
 
 2) Generate a [phylogenomic
-tree](https://github.com/xonq/mycotools/wiki/Usage#phylogenomic-analysis) in preparation for a robust microsynteny tree
-that *CLOCI* depends on. NOTE: the phylogenomic tree tips must be the same as
-the genome codenames inputted into *CLOCI*. If using `-i` for *CLOCI*, genome
-accessions will be modified from your input and your phylogenomic tree tips
-must correspond to these new accessions, which can be located in the database
-generated after initially running *CLOCI*: `cloci_<YYYYmmdd>/mycotoolsdb/mtdb/*.mtdb`
+tree](https://github.com/xonq/mycotools/wiki/Usage#phylogenomic-analysis) to
+constraint the topology of a microsynteny tree
 
-3) Prepare a file of gene accessions used for microsynteny construction. These
-are ideally single-copy genes inferred by OrthoFinder, or near single-copy
-genes [determined by
-`db2hgs`](https://github.com/xonq/mycotools/wiki/Usage#phylogenomic-tree-from-near-single-copy-genes).
-NOTE: the gene accessions inputted here must correspond to the accessions used by
-*CLOCI*. If using `-i` for *CLOCI*, gene accessions will be modified from your
-input and must be translated to the new accessions used by *CLOCI*. You can
-find the modified GFFs after initially running *CLOCI*:
-`cloci_<YYYYmmdd>/mycotoolsdb/data/gff3/*gff3`
+3) Prepare a file of gene accessions used for microsynteny construction, which
+consist of gene families that exist in single-copy or near single-copy
+abundance across the dataset. 
 
-4) Run *CLOCI*:
+4) Run *CLOCI*
 
-```
-cloci -d $(mtdb) --cpus <CPUS> --root "<GENOME_1>,<GENOME_2>" \
--c <PHYLOGENOMIC_TREE> -f <FILE_OF_SINGLE_COPY_ACCESSIONS>
-```
-
-5) Add filtering parameters to *CLOCI* output:
-```
-cloci -o <PREVIOUS_CLOCI_OUTPUT_DIR> -pt <PDS_THRESHOLD> -ct <CSB_THRESHOLD> \
--gt <GCL_THRESHOLD> -tt <TMD_THRESHOLD> --cpus <CPUS> --root \
-"<GENOME_1>,<GENOME_2>" -c <PHYLOGENOMIC_TREE> \
--f <FILE_OF_SINGLE_COPY_ACCESSIONS>
-```
+5) Add filtering parameters to *CLOCI* output
 
 <br /><br />
 
 ## Input dataset
-### Inputting genomes
-*CLOCI* inputs a tab-delimitted file of genome metadata with the following
-columns via `-i`: 
-
-```
-#genus	species	strain	assembly_path	gffpath
-```
-
-or a preassembled [MycotoolsDB](https://github.com/xonq/mycotools) via `-d`. We
-recommend generating a preassembled MycotoolsDB as input because `-i` input is still undergoing alpha testing. It is important
+I recommend generating a [preassembled
+MycotoolsDB](https://github.com/xonq/mycotools/wiki/Usage#initialization) as input because `-i` input is still undergoing alpha testing. It is important
 to adequately sample a cluster's distribution to detect it. I thus generally 
 recommend implementing *CLOCI* at least at the subphylum-level. This varies
 depending on the lineage's rate of microsynteny decay and the phylogenetic distance 
 with which horizontal transfer occurs.
 
+### Inputting genomes with a MycotoolsDB (-d)
 To generate a MycotoolsDB of publicly available genomes from a subphylum:
 ```
 mtdb u -i <INIT_DIRECTORY>/ -l <LINEAGE> -rk subphylum --ncbi_only
@@ -71,31 +43,71 @@ wiki](https://github.com/xonq/mycotools/wiki/Usage#adding-local-genomes). You
 can also initialize a MycotoolsDB solely from [local genome
 data](https://github.com/xonq/mycotools/wiki/Usage#local-initialization).
 
+
+### Inputting genomes without a MycotoolsDB (-i)
+Alternatively, *CLOCI* inputs a tab-delimitted file of genome metadata with the following
+columns via `-i`: 
+
+```
+#genus	species	strain	assembly_path	gffpath
+```
+
+
 <br />
 
-### Generating a robust microsynteny tree
+## Generating a robust microsynteny tree
 *CLOCI* identifies syntenic loci while referencing a microsynteny phylogeny that
 accurately depicts divergence in gene order between genomes. While *CLOCI*
 attempts to automatically detect near single-copy gene family neighborhoods for
 reconstructing this tree, it is recommended to explicitly input these
 near single-copy genes using the `-f` argument referencing a file of reference genes,
-separated by lines. 
+separated by lines. These
+are ideally single-copy genes inferred by OrthoFinder, or near single-copy
+genes [determined by
+`db2hgs`](https://github.com/xonq/mycotools/wiki/Usage#phylogenomic-tree-from-near-single-copy-genes).
+NOTE: the gene accessions inputted here must correspond to the accessions used by
+*CLOCI*. If using `-i` for *CLOCI*, gene accessions will be modified from your
+input and must be translated to the new accessions used by *CLOCI*. You can
+find the modified GFFs after initially running *CLOCI*:
+`cloci_<YYYYmmdd>/mycotoolsdb/data/gff3/*gff3`
+
 
 Additionally, microsynteny topology largely recapitulates
 observed phylogenomic relationships, though it is ideal to constrain the
 topology of the microsynteny tree to a robust, rooted, reference phylogenomic
 tree via the `-c` argument. The inputted tree can aditionally be rooted by
-using `-r` and selecting genome(s) to derive the outgroup branch from.
+using `-r` and selecting genome(s) to derive the outgroup branch from. NOTE: the phylogenomic tree tips must be the same as
+the genome codenames inputted into *CLOCI*. If using `-i` for *CLOCI*, genome
+accessions will be modified from your input and your phylogenomic tree tips
+must correspond to these new accessions, which can be located in the database
+generated after initially running *CLOCI*: `cloci_<YYYYmmdd>/mycotoolsdb/mtdb/*.mtdb`
+
 
 <br /><br />
 
 ## Examples
-### 1 Run *CLOCI* on your full preassembled MycotoolsDB
-```bash
-cloci --cpus 10 -d $(mtdb)
+### 1 Run *CLOCI* on a full preassembled MycotoolsDB with a reference
+phylogenomic tree
+
+```
+cloci -d $(mtdb) --cpus <CPUS> --root "<GENOME_1>,<GENOME_2>" \
+-c <PHYLOGENOMIC_TREE> -f <FILE_OF_SINGLE_COPY_ACCESSIONS>
 ```
 
-### 2 Run *CLOCI* on a subset of a comprehensive MycotoolsDB
+Once complete, evaluate and extract GCFs using proxies of coordinated gene
+evolution:
+
+```
+cloci -o <PREVIOUS_CLOCI_OUTPUT_DIR> -pt <PDS_THRESHOLD> -ct <CSB_THRESHOLD> \
+-gt <GCL_THRESHOLD> -tt <TMD_THRESHOLD> --cpus <CPUS> --root \
+"<GENOME_1>,<GENOME_2>" -c <PHYLOGENOMIC_TREE> \
+-f <FILE_OF_SINGLE_COPY_ACCESSIONS>
+```
+
+<br />
+
+### 2 Run *CLOCI* on a subset of a comprehensive MycotoolsDB without a
+constraint
 
 ```bash
 mtdb e -l Agaricomycotina > agaricomycotina.mtdb
