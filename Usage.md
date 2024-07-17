@@ -6,11 +6,21 @@
 #genus	species	strain	assembly_path	gffpath
 ```
 
-or a preassembled [MycotoolsDB](https://github.com/xonq/mycotools). It is important
+or a preassembled [MycotoolsDB](https://github.com/xonq/mycotools). We
+recommend using the preassembled MycotoolsDB as input as the genome metadata
+input is still undergoing alpha testing. It is important
 to adequately sample a cluster's distribution to detect it. I thus generally 
 recommend implementing *CLOCI* at least at the subphylum-level. This varies
 depending on the lineage's rate of microsynteny decay and the phylogenetic distance 
-with which horizontal transfer occurs. 
+with which horizontal transfer occurs.
+
+To generate a MycotoolsDB of a subphylum:
+```
+mtdb u -i <INIT_DIRECTORY>/ -l <LINEAGE> -rk subphylum --ncbi_only
+```
+
+Adding your own genomes to the resulting MycotoolsDB is elaborated on in the [usage
+wiki](https://github/com/xonq/mycotools/wiki/Usage#adding-local-genomes).
 
 <br />
 
