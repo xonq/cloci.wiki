@@ -28,7 +28,7 @@ data](https://github.com/xonq/mycotools/wiki/Usage#local-initialization).
 <br />
 
 ### Generating a robust microsynteny tree
-*CLOCI* identifies syntenic reference while referencing an microsynteny phylogeny that
+*CLOCI* identifies syntenic loci while referencing an microsynteny phylogeny that
 accurately depicts divergence in gene order between genomes. While *CLOCI*
 attempts to automatically detect near single-copy gene family neighborhoods for
 reconstructing this tree, it is recommended to explicitly input these
