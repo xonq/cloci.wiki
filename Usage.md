@@ -1,15 +1,31 @@
 ## Recommended workflow overview
-1) Generate a [MycotoolsDB](https://github.com/xonq/mycotools/wiki/Home) with
-your genomes of interest
+*CLOCI* can run without a reference phylogenomic tree and reference single-copy
+genes, although microsynteny tree reconstruction may fail to identify near
+single-copy genes on its own, or the topology of the microsynteny tree may be
+discordant with the true evolution of your inputted genomes. We thus recommend
+the following workflow:
+
+1) Ideally, generate a [MycotoolsDB](https://github.com/xonq/mycotools/wiki/Home) with
+your genomes of interest prior to phylogenomic tree reconstruction. This will allow you to bypass the alpha
+testing associated with the `-i` input and instead use a `-d` input
 
 2) Generate a [phylogenomic
 tree](https://github.com/xonq/mycotools/wiki/Usage#phylogenomic-analysis) in preparation for a robust microsynteny tree
-that *CLOCI* depends on
+that *CLOCI* depends on. NOTE: the phylogenomic tree tips must be the same as
+the genome codenames inputted into *CLOCI*. If using `-i` for *CLOCI*, genome
+accessions will be modified from your input and your phylogenomic tree tips
+must correspond to these new accessions, which can be located in the database
+generated after initially running *CLOCI*: `cloci_<YYYYmmdd>/mycotoolsdb/mtdb/*.mtdb`
 
 3) Prepare a file of gene accessions used for microsynteny construction. These
 are ideally single-copy genes inferred by OrthoFinder, or near single-copy
 genes [determined by
-`db2hgs`](https://github.com/xonq/mycotools/wiki/Usage#phylogenomic-tree-from-near-single-copy-genes)
+`db2hgs`](https://github.com/xonq/mycotools/wiki/Usage#phylogenomic-tree-from-near-single-copy-genes).
+NOTE: the gene accessions inputted here must correspond to the accessions used by
+*CLOCI*. If using `-i` for *CLOCI*, gene accessions will be modified from your
+input and must be translated to the new accessions used by *CLOCI*. You can
+find the modified GFFs after initially running *CLOCI*:
+`cloci_<YYYYmmdd>/mycotoolsdb/data/gff3/*gff3`
 
 4) Run CLOCI
 
