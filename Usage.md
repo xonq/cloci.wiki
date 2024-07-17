@@ -3,10 +3,12 @@
 predict homologous loci - and gene cluster families by extension - across the
 dataset. Single genome input options will be available in the future, though it
 is currently important
-to adequately sample a cluster's distribution to detect it. I thus generally 
-recommend implementing *CLOCI* at least at the subphylum-level. This varies
+to adequately sample a cluster's distribution to detect it. I generally 
+recommend implementing *CLOCI* at least at the subphylum-level, though
+throughput will be greatly enhanced by focusing on a taxonomic order. The
+ideal taxonomic scale varies
 depending on the lineage's rate of microsynteny decay and the phylogenetic distance 
-with which horizontal transfer occurs.
+with which horizontal transfer occurs. 
 
 
 *CLOCI* can run without a reference phylogenomic tree and reference single-copy
