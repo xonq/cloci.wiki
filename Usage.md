@@ -107,8 +107,7 @@ cloci -o <PREVIOUS_CLOCI_OUTPUT_DIR> -pt <PDS_THRESHOLD> -ct <CSB_THRESHOLD> \
 
 <br />
 
-### 2 Run *CLOCI* on a subset of a comprehensive MycotoolsDB without a
-constraint
+### 2 Run *CLOCI* on a subset of a comprehensive MycotoolsDB without a constraint
 
 ```bash
 mtdb e -l Agaricomycotina > agaricomycotina.mtdb
