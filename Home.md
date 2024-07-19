@@ -31,6 +31,10 @@ conda create -n cloci cloci
 
 <br />
 
+# CITING
+Zachary Konkel, Laura Kubatko, Jason C Slot, CLOCI: unveiling cryptic fungal gene clusters with generalized detection, Nucleic Acids Research, 2024;, gkae625, https://doi.org/10.1093/nar/gkae625
+
+<br />
 
 # ON THE ALGORITHM
 ## Pipeline
