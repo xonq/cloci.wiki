@@ -27,7 +27,10 @@ constrain the topology of a microsynteny tree
 
 3) Prepare a file of gene accessions used for microsynteny construction, which
 consist of gene families that exist in single-copy or near single-copy
-abundance across the dataset
+abundance across the dataset. You can identify these de novo, or use a HMM
+search using
+[proteins](https://raw.githubusercontent.com/xonq/mycotools/master/test/scos.hmm) that were determined to be in near single-copy across
+Fungi in the *CLOCI* manuscript.
 
 4) Run *CLOCI*
 
@@ -72,9 +75,12 @@ attempts to automatically detect near single-copy gene family neighborhoods for
 reconstructing this tree, it is recommended to explicitly input these
 near single-copy genes using the `-f` argument referencing a file of reference genes,
 separated by lines. These
-are ideally single-copy genes inferred by OrthoFinder, or near single-copy
+are ideally single-copy genes inferred by OrthoFinder, near single-copy
 genes [determined by
-`db2hgs`](https://github.com/xonq/mycotools/wiki/Usage#phylogenomic-tree-from-near-single-copy-genes).
+`db2hgs`](https://github.com/xonq/mycotools/wiki/Usage#phylogenomic-tree-from-near-single-copy-genes),
+or using a [precompiled set of
+HMMs](https://raw.githubusercontent.com/xonq/mycotools/master/test/scos.hmm)
+that are in near single-copy abundance across fungal genomes.
 NOTE: the gene accessions inputted here must correspond to the accessions used by
 *CLOCI*. If using `-i` for *CLOCI*, gene accessions will be modified from your
 input and must be translated to the new accessions used by *CLOCI*. You can
