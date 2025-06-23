@@ -134,7 +134,7 @@ cloci -d agaricomycotina.mtdb --root "<OME1>,<OME2>"
 
 <br /><br />
 
-## Hyperparameters
+## Parameters
 ### Default values
 *CLOCI* default parameters have been tuned for our initial dataset on ~2,250
 fungi across the kingdom. These should suffice for circumscribing homologous
@@ -338,7 +338,8 @@ microsynteny distances to extract
 
 `--n50`: Minimum assembly N50 to include genome in dataset
 
-`--stop`: Export HG-HG alignment commands to parallelize and stop running
+`--stop`: Export HG-HG alignment commands to parallelize and stop running.
+These `.sh` files are outputted into the `<OUTPUT>/working`` directory
 
 `--skip`: Ignore missing HG-HG alignments and assume they are failures
 
@@ -363,4 +364,98 @@ microsynteny distances to extract
 
 `-hgx --hgx_dir`: Directory of HGx alignment databases and results, with the
 databases labeled `<HG>.dmnd`/`<HG>.mmseqs` and results labeled `<HG>.out`
+
+<br /><br />
+
+## Outputs
+
+The primary outputs CLOCI generates are stored in the highest level output
+directory (default: `cloci_YYYYmmdd`).
+
+<br />
+
+### hlgs.tsv.gz
+
+Each row depicts an homologous locus group (HLG) with its compositional data: 
+
+- comma delimited homology groups
+- HLG identifier number
+- Homologous locus clan (HLC) (super-HLG) identifier number
+- Log total microsynteny distance (TMD), normalized to the observed values in the
+  dataset
+- Phylogenetic distribution sparsity (PDS)
+- Gene commitment to the locus (GCL)
+- Mean minimum identity (MMI)
+- Mean minimum positives (MMP)
+- Conservative substitution bias (CSB)
+- Loss adjusted-PDS (aPDS)
+- Genomes with the HLG
+
+<br /> 
+
+### gcfs.tsv.gz
+
+If filtering parameters are included in the CLOCI run, `gcfs.tsv.gz` will
+include the HLGs that meet these filtering criteria in the same format as
+`hlgs.tsv.gz`.
+
+<br />
+
+### ome/
+
+This directory contains a subdirectory for each genome included in the CLOCI
+run. These genome subdirectories contain the HLG composition for each genome,
+as well as GCF composition if filtering parameters are applied.
+
+#### hlg.tsv
+
+Each row depicts a locus with it compositional data:
+
+- Locus name: `contig_locus#`, numbered for each contig independently
+- Comma delimited homology groups within the locus, ordered by gene
+- Comma delimited genes within the locus, ordered sequentially (5' to 3')
+- The HLG/GCF identifier the locus is a part of
+- Semi-colon delimited functional annotation data, ordered by gene
+
+#### gcf.tsv
+
+If filtering parameters are included in the CLOCI run, `gcf.tsv` will include
+the loci that meet these filtering criteria in the same format as `hlg.tsv`
+
+<br />
+
+### microsynt.newick
+
+The microsynteny phylogeny, rooted according to the input parameters.
+
+<br />
+
+### hlg_proxies.html
+
+A visualization of the proxies of coordinated gene evolution for each HLG.
+
+<br />
+
+### hgxs.tsv.gz
+
+Each row depicts a high-order homology group (HGx) combination with its
+compositional data:
+
+- comma delimited homology groups
+- HGx identifier number
+- Log total microsynteny distance (TMD), normalized to the observed values in
+  the dataset
+
+<br />
+
+### hgps.tsv.gz
+
+Each row depicts a homology group pair (HGp) with its compositional data:
+
+- Homology group 0
+- Homology group 1
+- Number of observed cooccurrences
+- Total microsynteny distance (TMD) score
+- Adjusted TMD score, normalized to the observed values in the dataset
+
 
