@@ -367,7 +367,7 @@ databases labeled `<HG>.dmnd`/`<HG>.mmseqs` and results labeled `<HG>.out`
 
 <br /><br />
 
-## Outputs
+## Output files
 
 The primary outputs CLOCI generates are stored in the highest level output
 directory (default: `cloci_YYYYmmdd`).
@@ -458,4 +458,28 @@ Each row depicts a homology group pair (HGp) with its compositional data:
 - Total microsynteny distance (TMD) score
 - Adjusted TMD score, normalized to the observed values in the dataset
 
+<br /><br />
 
+## Output analysis
+
+CLOCI comes packaged with several tools that facilitate extracting and interpreting data for downstream analysis. Each script is executed following a CLOCI run and will output a subdirectory within the reference CLOCI output directory.
+
+<br />
+
+### cloci2stats
+	
+cloci2stats provides a taxonomy-binned summary of output statistics for HLG/GCF predictions. The output includes files summarizing the mean and median values for proxies of coordinated gene evolution, genes per cluster, percent of genome clustered, and basic assembly statistics for inputted genomes.
+
+<br />
+
+### hlg2biofile
+	
+hlg2biofile outputs biological data file formats, such as GenBanks, FastAs, and GFFs, for all representative loci of specific genomes, HLGs, or GCFs.
+cloci2annotate
+	cloci2annotate will identify and extract HLGs/GCFs that contain a hit to an inputted set of hidden Markov models (HMMs).
+
+<br />
+
+### hlg2hlg_net
+
+hlg2hlg_net generates visualizations of locus-locus similarity networks for specified HLGs/GCFs. The edge weights of this network depict the similarity between loci used in the initial HLG circumscription. Optionally, node colors can depict taxonomic lineage or HLG ID.
